@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index &#8212; nx-parallel 0.4 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=7f00635f"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/nx_parallel_banner.svg" class="logo__image only-light" alt="nx-parallel 0.4 documentation - Home"/>
+    <img src="_static/nx_parallel_banner.svg" class="logo__image only-dark pst-js-only" alt="nx-parallel 0.4 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Overview.html">
+    Overview
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Tutorial.html">
+    Tutorial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="INSTALL.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Config.html">
+    Configuration
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="CONTRIBUTING.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/networkx/nx-parallel/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Overview.html">
+    Overview
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Tutorial.html">
+    Tutorial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="INSTALL.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Config.html">
+    Configuration
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="CONTRIBUTING.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/networkx/nx-parallel/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#J"><strong>J</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ 
+</div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/link_prediction/index.html#nx_parallel.algorithms.link_prediction.adamic_adar_index">adamic_adar_index() (in module nx_parallel.algorithms.link_prediction)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/shortest_paths/generic/index.html#nx_parallel.algorithms.shortest_paths.generic.all_pairs_all_shortest_paths">all_pairs_all_shortest_paths() (in module nx_parallel.algorithms.shortest_paths.generic)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/shortest_paths/weighted/index.html#nx_parallel.algorithms.shortest_paths.weighted.all_pairs_bellman_ford_path">all_pairs_bellman_ford_path() (in module nx_parallel.algorithms.shortest_paths.weighted)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/shortest_paths/weighted/index.html#nx_parallel.algorithms.shortest_paths.weighted.all_pairs_bellman_ford_path_length">all_pairs_bellman_ford_path_length() (in module nx_parallel.algorithms.shortest_paths.weighted)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/shortest_paths/weighted/index.html#nx_parallel.algorithms.shortest_paths.weighted.all_pairs_dijkstra">all_pairs_dijkstra() (in module nx_parallel.algorithms.shortest_paths.weighted)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/shortest_paths/weighted/index.html#nx_parallel.algorithms.shortest_paths.weighted.all_pairs_dijkstra_path">all_pairs_dijkstra_path() (in module nx_parallel.algorithms.shortest_paths.weighted)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/shortest_paths/weighted/index.html#nx_parallel.algorithms.shortest_paths.weighted.all_pairs_dijkstra_path_length">all_pairs_dijkstra_path_length() (in module nx_parallel.algorithms.shortest_paths.weighted)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/connectivity/connectivity/index.html#nx_parallel.algorithms.connectivity.connectivity.all_pairs_node_connectivity">all_pairs_node_connectivity() (in module nx_parallel.algorithms.connectivity.connectivity)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/shortest_paths/unweighted/index.html#nx_parallel.algorithms.shortest_paths.unweighted.all_pairs_shortest_path">all_pairs_shortest_path() (in module nx_parallel.algorithms.shortest_paths.unweighted)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/shortest_paths/unweighted/index.html#nx_parallel.algorithms.shortest_paths.unweighted.all_pairs_shortest_path_length">all_pairs_shortest_path_length() (in module nx_parallel.algorithms.shortest_paths.unweighted)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/approximation/connectivity/index.html#nx_parallel.algorithms.approximation.connectivity.approximate_all_pairs_node_connectivity">approximate_all_pairs_node_connectivity() (in module nx_parallel.algorithms.approximation.connectivity)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/cluster/index.html#nx_parallel.algorithms.cluster.average_clustering">average_clustering() (in module nx_parallel.algorithms.cluster)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/assortativity/neighbor_degree/index.html#nx_parallel.algorithms.assortativity.neighbor_degree.average_neighbor_degree">average_neighbor_degree() (in module nx_parallel.algorithms.assortativity.neighbor_degree)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/interface/index.html#nx_parallel.interface.BackendInterface">BackendInterface (class in nx_parallel.interface)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/centrality/betweenness/index.html#nx_parallel.algorithms.centrality.betweenness.betweenness_centrality">betweenness_centrality() (in module nx_parallel.algorithms.centrality.betweenness)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/utils/chunk/index.html#nx_parallel.utils.chunk.chunks">chunks() (in module nx_parallel.utils.chunk)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/vitality/index.html#nx_parallel.algorithms.vitality.closeness_vitality">closeness_vitality() (in module nx_parallel.algorithms.vitality)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/cluster/index.html#nx_parallel.algorithms.cluster.clustering">clustering() (in module nx_parallel.algorithms.cluster)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/link_prediction/index.html#nx_parallel.algorithms.link_prediction.cn_soundarajan_hopcroft">cn_soundarajan_hopcroft() (in module nx_parallel.algorithms.link_prediction)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/dag/index.html#nx_parallel.algorithms.dag.colliders">colliders() (in module nx_parallel.algorithms.dag)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/link_prediction/index.html#nx_parallel.algorithms.link_prediction.common_neighbor_centrality">common_neighbor_centrality() (in module nx_parallel.algorithms.link_prediction)</a>
+</li>
+      <li><a href="api/nx_parallel/interface/index.html#nx_parallel.interface.BackendInterface.convert_from_nx">convert_from_nx() (nx_parallel.interface.BackendInterface static method)</a>
+</li>
+      <li><a href="api/nx_parallel/interface/index.html#nx_parallel.interface.BackendInterface.convert_to_nx">convert_to_nx() (nx_parallel.interface.BackendInterface static method)</a>
+</li>
+      <li><a href="api/nx_parallel/utils/chunk/index.html#nx_parallel.utils.chunk.create_iterables">create_iterables() (in module nx_parallel.utils.chunk)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/utils/should_run_policies/index.html#nx_parallel.utils.should_run_policies.default_should_run">default_should_run() (in module nx_parallel.utils.should_run_policies)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/centrality/betweenness/index.html#nx_parallel.algorithms.centrality.betweenness.edge_betweenness_centrality">edge_betweenness_centrality() (in module nx_parallel.algorithms.centrality.betweenness)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/utils/chunk/index.html#nx_parallel.utils.chunk.get_n_jobs">get_n_jobs() (in module nx_parallel.utils.chunk)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/centrality/harmonic/index.html#nx_parallel.algorithms.centrality.harmonic.harmonic_centrality">harmonic_centrality() (in module nx_parallel.algorithms.centrality.harmonic)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/interface/index.html#nx_parallel.interface.ParallelGraph.is_directed">is_directed() (nx_parallel.interface.ParallelGraph method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/interface/index.html#nx_parallel.interface.ParallelGraph.is_multigraph">is_multigraph() (nx_parallel.interface.ParallelGraph method)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/tournament/index.html#nx_parallel.algorithms.tournament.is_reachable">is_reachable() (in module nx_parallel.algorithms.tournament)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="J">J</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/link_prediction/index.html#nx_parallel.algorithms.link_prediction.jaccard_coefficient">jaccard_coefficient() (in module nx_parallel.algorithms.link_prediction)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/shortest_paths/weighted/index.html#nx_parallel.algorithms.shortest_paths.weighted.johnson">johnson() (in module nx_parallel.algorithms.shortest_paths.weighted)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/efficiency_measures/index.html#nx_parallel.algorithms.efficiency_measures.local_efficiency">local_efficiency() (in module nx_parallel.algorithms.efficiency_measures)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/mis/index.html#nx_parallel.algorithms.mis.maximal_independent_set">maximal_independent_set() (in module nx_parallel.algorithms.mis)</a>
+</li>
+      <li>
+    module
+
+      <ul>
+        <li><a href="api/nx_parallel/index.html#module-nx_parallel">nx_parallel</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/index.html#module-nx_parallel.algorithms">nx_parallel.algorithms</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/approximation/index.html#module-nx_parallel.algorithms.approximation">nx_parallel.algorithms.approximation</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/approximation/connectivity/index.html#module-nx_parallel.algorithms.approximation.connectivity">nx_parallel.algorithms.approximation.connectivity</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/assortativity/index.html#module-nx_parallel.algorithms.assortativity">nx_parallel.algorithms.assortativity</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/assortativity/neighbor_degree/index.html#module-nx_parallel.algorithms.assortativity.neighbor_degree">nx_parallel.algorithms.assortativity.neighbor_degree</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/bipartite/index.html#module-nx_parallel.algorithms.bipartite">nx_parallel.algorithms.bipartite</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/bipartite/redundancy/index.html#module-nx_parallel.algorithms.bipartite.redundancy">nx_parallel.algorithms.bipartite.redundancy</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/centrality/index.html#module-nx_parallel.algorithms.centrality">nx_parallel.algorithms.centrality</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/centrality/betweenness/index.html#module-nx_parallel.algorithms.centrality.betweenness">nx_parallel.algorithms.centrality.betweenness</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/centrality/harmonic/index.html#module-nx_parallel.algorithms.centrality.harmonic">nx_parallel.algorithms.centrality.harmonic</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/cluster/index.html#module-nx_parallel.algorithms.cluster">nx_parallel.algorithms.cluster</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/components/index.html#module-nx_parallel.algorithms.components">nx_parallel.algorithms.components</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/components/attracting/index.html#module-nx_parallel.algorithms.components.attracting">nx_parallel.algorithms.components.attracting</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/components/connected/index.html#module-nx_parallel.algorithms.components.connected">nx_parallel.algorithms.components.connected</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/components/strongly_connected/index.html#module-nx_parallel.algorithms.components.strongly_connected">nx_parallel.algorithms.components.strongly_connected</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/components/weakly_connected/index.html#module-nx_parallel.algorithms.components.weakly_connected">nx_parallel.algorithms.components.weakly_connected</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/connectivity/index.html#module-nx_parallel.algorithms.connectivity">nx_parallel.algorithms.connectivity</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/connectivity/connectivity/index.html#module-nx_parallel.algorithms.connectivity.connectivity">nx_parallel.algorithms.connectivity.connectivity</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/dag/index.html#module-nx_parallel.algorithms.dag">nx_parallel.algorithms.dag</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/efficiency_measures/index.html#module-nx_parallel.algorithms.efficiency_measures">nx_parallel.algorithms.efficiency_measures</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/isolate/index.html#module-nx_parallel.algorithms.isolate">nx_parallel.algorithms.isolate</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/link_prediction/index.html#module-nx_parallel.algorithms.link_prediction">nx_parallel.algorithms.link_prediction</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/mis/index.html#module-nx_parallel.algorithms.mis">nx_parallel.algorithms.mis</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/shortest_paths/index.html#module-nx_parallel.algorithms.shortest_paths">nx_parallel.algorithms.shortest_paths</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/shortest_paths/generic/index.html#module-nx_parallel.algorithms.shortest_paths.generic">nx_parallel.algorithms.shortest_paths.generic</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/shortest_paths/unweighted/index.html#module-nx_parallel.algorithms.shortest_paths.unweighted">nx_parallel.algorithms.shortest_paths.unweighted</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/shortest_paths/weighted/index.html#module-nx_parallel.algorithms.shortest_paths.weighted">nx_parallel.algorithms.shortest_paths.weighted</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/tournament/index.html#module-nx_parallel.algorithms.tournament">nx_parallel.algorithms.tournament</a>
+</li>
+        <li><a href="api/nx_parallel/algorithms/vitality/index.html#module-nx_parallel.algorithms.vitality">nx_parallel.algorithms.vitality</a>
+</li>
+        <li><a href="api/nx_parallel/interface/index.html#module-nx_parallel.interface">nx_parallel.interface</a>
+</li>
+        <li><a href="api/nx_parallel/utils/index.html#module-nx_parallel.utils">nx_parallel.utils</a>
+</li>
+        <li><a href="api/nx_parallel/utils/chunk/index.html#module-nx_parallel.utils.chunk">nx_parallel.utils.chunk</a>
+</li>
+        <li><a href="api/nx_parallel/utils/decorators/index.html#module-nx_parallel.utils.decorators">nx_parallel.utils.decorators</a>
+</li>
+        <li><a href="api/nx_parallel/utils/should_run_policies/index.html#module-nx_parallel.utils.should_run_policies">nx_parallel.utils.should_run_policies</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/bipartite/redundancy/index.html#nx_parallel.algorithms.bipartite.redundancy.node_redundancy">node_redundancy() (in module nx_parallel.algorithms.bipartite.redundancy)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/components/attracting/index.html#nx_parallel.algorithms.components.attracting.number_attracting_components">number_attracting_components() (in module nx_parallel.algorithms.components.attracting)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/components/connected/index.html#nx_parallel.algorithms.components.connected.number_connected_components">number_connected_components() (in module nx_parallel.algorithms.components.connected)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/isolate/index.html#nx_parallel.algorithms.isolate.number_of_isolates">number_of_isolates() (in module nx_parallel.algorithms.isolate)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/components/strongly_connected/index.html#nx_parallel.algorithms.components.strongly_connected.number_strongly_connected_components">number_strongly_connected_components() (in module nx_parallel.algorithms.components.strongly_connected)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/components/weakly_connected/index.html#nx_parallel.algorithms.components.weakly_connected.number_weakly_connected_components">number_weakly_connected_components() (in module nx_parallel.algorithms.components.weakly_connected)</a>
+</li>
+      <li>
+    nx_parallel
+
+      <ul>
+        <li><a href="api/nx_parallel/index.html#module-nx_parallel">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/index.html#module-nx_parallel.algorithms">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.approximation
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/approximation/index.html#module-nx_parallel.algorithms.approximation">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.approximation.connectivity
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/approximation/connectivity/index.html#module-nx_parallel.algorithms.approximation.connectivity">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.assortativity
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/assortativity/index.html#module-nx_parallel.algorithms.assortativity">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.assortativity.neighbor_degree
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/assortativity/neighbor_degree/index.html#module-nx_parallel.algorithms.assortativity.neighbor_degree">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.bipartite
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/bipartite/index.html#module-nx_parallel.algorithms.bipartite">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.bipartite.redundancy
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/bipartite/redundancy/index.html#module-nx_parallel.algorithms.bipartite.redundancy">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.centrality
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/centrality/index.html#module-nx_parallel.algorithms.centrality">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.centrality.betweenness
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/centrality/betweenness/index.html#module-nx_parallel.algorithms.centrality.betweenness">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.centrality.harmonic
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/centrality/harmonic/index.html#module-nx_parallel.algorithms.centrality.harmonic">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.cluster
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/cluster/index.html#module-nx_parallel.algorithms.cluster">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.components
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/components/index.html#module-nx_parallel.algorithms.components">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.components.attracting
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/components/attracting/index.html#module-nx_parallel.algorithms.components.attracting">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.components.connected
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/components/connected/index.html#module-nx_parallel.algorithms.components.connected">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.components.strongly_connected
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/components/strongly_connected/index.html#module-nx_parallel.algorithms.components.strongly_connected">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    nx_parallel.algorithms.components.weakly_connected
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/components/weakly_connected/index.html#module-nx_parallel.algorithms.components.weakly_connected">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.connectivity
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/connectivity/index.html#module-nx_parallel.algorithms.connectivity">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.connectivity.connectivity
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/connectivity/connectivity/index.html#module-nx_parallel.algorithms.connectivity.connectivity">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.dag
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/dag/index.html#module-nx_parallel.algorithms.dag">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.efficiency_measures
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/efficiency_measures/index.html#module-nx_parallel.algorithms.efficiency_measures">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.isolate
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/isolate/index.html#module-nx_parallel.algorithms.isolate">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.link_prediction
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/link_prediction/index.html#module-nx_parallel.algorithms.link_prediction">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.mis
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/mis/index.html#module-nx_parallel.algorithms.mis">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.shortest_paths
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/shortest_paths/index.html#module-nx_parallel.algorithms.shortest_paths">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.shortest_paths.generic
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/shortest_paths/generic/index.html#module-nx_parallel.algorithms.shortest_paths.generic">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.shortest_paths.unweighted
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/shortest_paths/unweighted/index.html#module-nx_parallel.algorithms.shortest_paths.unweighted">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.shortest_paths.weighted
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/shortest_paths/weighted/index.html#module-nx_parallel.algorithms.shortest_paths.weighted">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.tournament
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/tournament/index.html#module-nx_parallel.algorithms.tournament">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.algorithms.vitality
+
+      <ul>
+        <li><a href="api/nx_parallel/algorithms/vitality/index.html#module-nx_parallel.algorithms.vitality">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.interface
+
+      <ul>
+        <li><a href="api/nx_parallel/interface/index.html#module-nx_parallel.interface">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.utils
+
+      <ul>
+        <li><a href="api/nx_parallel/utils/index.html#module-nx_parallel.utils">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.utils.chunk
+
+      <ul>
+        <li><a href="api/nx_parallel/utils/chunk/index.html#module-nx_parallel.utils.chunk">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.utils.decorators
+
+      <ul>
+        <li><a href="api/nx_parallel/utils/decorators/index.html#module-nx_parallel.utils.decorators">module</a>
+</li>
+      </ul></li>
+      <li>
+    nx_parallel.utils.should_run_policies
+
+      <ul>
+        <li><a href="api/nx_parallel/utils/should_run_policies/index.html#module-nx_parallel.utils.should_run_policies">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/interface/index.html#nx_parallel.interface.BackendInterface.on_start_tests">on_start_tests() (nx_parallel.interface.BackendInterface static method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/interface/index.html#nx_parallel.interface.ParallelGraph">ParallelGraph (class in nx_parallel.interface)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/link_prediction/index.html#nx_parallel.algorithms.link_prediction.preferential_attachment">preferential_attachment() (in module nx_parallel.algorithms.link_prediction)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/link_prediction/index.html#nx_parallel.algorithms.link_prediction.ra_index_soundarajan_hopcroft">ra_index_soundarajan_hopcroft() (in module nx_parallel.algorithms.link_prediction)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/link_prediction/index.html#nx_parallel.algorithms.link_prediction.resource_allocation_index">resource_allocation_index() (in module nx_parallel.algorithms.link_prediction)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/interface/index.html#nx_parallel.interface.BackendInterface.should_run">should_run() (nx_parallel.interface.BackendInterface class method)</a>
+</li>
+      <li><a href="api/nx_parallel/utils/should_run_policies/index.html#nx_parallel.utils.should_run_policies.should_run_if_large">should_run_if_large() (in module nx_parallel.utils.should_run_policies)</a>
+</li>
+      <li><a href="api/nx_parallel/utils/should_run_policies/index.html#nx_parallel.utils.should_run_policies.should_run_if_nodes_none">should_run_if_nodes_none() (in module nx_parallel.utils.should_run_policies)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/utils/should_run_policies/index.html#nx_parallel.utils.should_run_policies.should_run_if_sparse">should_run_if_sparse() (in module nx_parallel.utils.should_run_policies)</a>
+</li>
+      <li><a href="api/nx_parallel/utils/should_run_policies/index.html#nx_parallel.utils.should_run_policies.should_skip_parallel">should_skip_parallel() (in module nx_parallel.utils.should_run_policies)</a>
+</li>
+      <li><a href="api/nx_parallel/algorithms/cluster/index.html#nx_parallel.algorithms.cluster.square_clustering">square_clustering() (in module nx_parallel.algorithms.cluster)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/tournament/index.html#nx_parallel.algorithms.tournament.tournament_is_strongly_connected">tournament_is_strongly_connected() (in module nx_parallel.algorithms.tournament)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/cluster/index.html#nx_parallel.algorithms.cluster.triangles">triangles() (in module nx_parallel.algorithms.cluster)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/dag/index.html#nx_parallel.algorithms.dag.v_structures">v_structures() (in module nx_parallel.algorithms.dag)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/nx_parallel/algorithms/link_prediction/index.html#nx_parallel.algorithms.link_prediction.within_inter_cluster">within_inter_cluster() (in module nx_parallel.algorithms.link_prediction)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, nx-parallel contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+nx_parallel.algorithms.approximation
+====================================
+
+.. py:module:: nx_parallel.algorithms.approximation
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/nx_parallel/algorithms/approximation/connectivity/index
+
+

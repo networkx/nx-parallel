@@ -1,0 +1,15 @@
+nx_parallel.algorithms.assortativity
+====================================
+
+.. py:module:: nx_parallel.algorithms.assortativity
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/nx_parallel/algorithms/assortativity/neighbor_degree/index
+
+

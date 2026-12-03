@@ -1,0 +1,17 @@
+nx_parallel
+===========
+
+.. py:module:: nx_parallel
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/nx_parallel/algorithms/index
+   /api/nx_parallel/interface/index
+   /api/nx_parallel/utils/index
+
+

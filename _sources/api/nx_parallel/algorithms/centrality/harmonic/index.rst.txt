@@ -1,0 +1,32 @@
+nx_parallel.algorithms.centrality.harmonic
+==========================================
+
+.. py:module:: nx_parallel.algorithms.centrality.harmonic
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   nx_parallel.algorithms.centrality.harmonic.harmonic_centrality
+
+
+Module Contents
+---------------
+
+.. py:function:: harmonic_centrality(G, nbunch=None, distance=None, sources=None, get_chunks='chunks')
+
+   The parallel computation is implemented by dividing the nodes into chunks and
+   computing harmonic centrality for each chunk concurrently.
+
+   networkx.harmonic_centrality : https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.centrality.harmonic_centrality.html
+
+   Parameters
+   ----------
+   get_chunks : str, function (default = "chunks")
+       A function that takes in a list of all the nodes as input and returns an
+       iterable `node_chunks`. The default chunking is done by slicing the
+       `nodes` into `n_jobs` number of chunks.
+
+

@@ -1,0 +1,90 @@
+nx_parallel.interface
+=====================
+
+.. py:module:: nx_parallel.interface
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   nx_parallel.interface.ParallelGraph
+   nx_parallel.interface.BackendInterface
+
+
+Module Contents
+---------------
+
+.. py:class:: ParallelGraph(graph_object=None)
+
+   A wrapper class for networkx.Graph, networkx.DiGraph, networkx.MultiGraph,
+   and networkx.MultiDiGraph.
+
+
+   .. py:method:: is_multigraph()
+
+
+   .. py:method:: is_directed()
+
+
+.. py:class:: BackendInterface
+
+   BackendInterface class for parallel algorithms.
+
+
+   .. py:method:: convert_from_nx(graph, *args, **kwargs)
+      :staticmethod:
+
+
+      Convert a networkx.Graph, networkx.DiGraph, networkx.MultiGraph,
+      or networkx.MultiDiGraph to a ParallelGraph.
+
+
+
+   .. py:method:: convert_to_nx(result, *, name=None)
+      :staticmethod:
+
+
+      Convert a ParallelGraph to a networkx.Graph, networkx.DiGraph,
+      networkx.MultiGraph, or networkx.MultiDiGraph.
+
+
+
+   .. py:method:: should_run(name, args, kwargs)
+      :classmethod:
+
+
+      Determine whether this backend should run the specified algorithm
+      with the given arguments.
+
+      Parameters
+      ----------
+      cls : type
+          `BackendInterface` class
+      name : str
+          Name of the target algorithm
+      args : tuple
+          Positional arguments passed to the algorithm's `should_run`.
+      kwargs : dict
+          Keyword arguments passed to the algorithm's `should_run`.
+
+      Returns
+      -------
+      bool or str
+          If the algorithm should run, returns True.
+          Otherwise, returns a string explaining why parallel execution is skipped.
+
+
+
+   .. py:method:: on_start_tests(items)
+      :staticmethod:
+
+
+      Modify pytest items after tests have been collected.
+
+      This is called during pytest_collection_modifyitems phase.
+      Mark tests that have different valid behavior in parallel backend.
+
+
+

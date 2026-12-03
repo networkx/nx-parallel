@@ -1,0 +1,31 @@
+nx_parallel.utils.should_run_policies
+=====================================
+
+.. py:module:: nx_parallel.utils.should_run_policies
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   nx_parallel.utils.should_run_policies.should_skip_parallel
+   nx_parallel.utils.should_run_policies.should_run_if_large
+   nx_parallel.utils.should_run_policies.default_should_run
+   nx_parallel.utils.should_run_policies.should_run_if_nodes_none
+   nx_parallel.utils.should_run_policies.should_run_if_sparse
+
+
+Module Contents
+---------------
+
+.. py:function:: should_skip_parallel(*_, **__)
+
+.. py:function:: should_run_if_large(G=None, nodes_threshold=200, *_, **__)
+
+.. py:function:: default_should_run(*_, **__)
+
+.. py:function:: should_run_if_nodes_none(G, nodes=None, *_)
+
+.. py:function:: should_run_if_sparse(threshold=0.3)
+

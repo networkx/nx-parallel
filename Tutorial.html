@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Running nx-parallel backends on Free-Threaded Python &#8212; nx-parallel 0.4 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=7f00635f"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Tutorial';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation" href="INSTALL.html" />
+    <link rel="prev" title="Overview" href="Overview.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/nx_parallel_banner.svg" class="logo__image only-light" alt="nx-parallel 0.4 documentation - Home"/>
+    <img src="_static/nx_parallel_banner.svg" class="logo__image only-dark pst-js-only" alt="nx-parallel 0.4 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Overview.html">
+    Overview
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Tutorial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="INSTALL.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Config.html">
+    Configuration
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="CONTRIBUTING.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/networkx/nx-parallel/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Overview.html">
+    Overview
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Tutorial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="INSTALL.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Config.html">
+    Configuration
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="CONTRIBUTING.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/networkx/nx-parallel/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Running nx-parallel backends on Free-Threaded Python</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="running-nx-parallel-backends-on-free-threaded-python">
+<h1>Running nx-parallel backends on Free-Threaded Python<a class="headerlink" href="#running-nx-parallel-backends-on-free-threaded-python" title="Link to this heading">#</a></h1>
+<p>This notebook is a hands-on tour of the parallel backends <code class="docutils literal notranslate"><span class="pre">nx-parallel</span></code> can dispatch to (Loky, Threading, Dask, Multiprocessing, and Ray), run on <strong>Python 3.14’s free-threaded build (<code class="docutils literal notranslate"><span class="pre">3.14t</span></code>)</strong>.</p>
+<p><strong>Why free-threaded Python matters here:</strong> on a normal (GIL-enabled) Python build, the <code class="docutils literal notranslate"><span class="pre">threading</span></code> backend usually can’t speed up CPU-bound graph algorithms – only one thread can execute Python bytecode at a time, so threads mostly just take turns instead of running in parallel. Free-threaded Python (PEP 703) removes that restriction, so threads can execute simultaneously on separate cores. That makes <code class="docutils literal notranslate"><span class="pre">threading</span></code> a genuinely useful backend!</p>
+<p>The following tutorial notebook compares the following, and along with that showcases different ways for calling a backend function and setting configs from both NetworkX and Joblib’s config systems:</p>
+<ul class="simple">
+<li><p><strong>Sequential NetworkX</strong> : the baseline, no backend involved.</p></li>
+<li><p><strong>Loky</strong> : nx-parallel’s default: process-based.</p></li>
+<li><p><strong>Threading</strong> : thread-based, only viable as a real speedup because we’re on <code class="docutils literal notranslate"><span class="pre">3.14t</span></code>.</p></li>
+<li><p><strong>Multiprocessing</strong> : joblib’s other process-based backend.</p></li>
+<li><p><strong>Dask</strong> : a distributed scheduler; useful when you want to scale past one machine later, at the cost of some setup overhead.</p></li>
+<li><p><strong>Ray</strong> : process-based like Loky and Multiprocessing.</p></li>
+</ul>
+<section id="creating-the-python-environment">
+<h2>Creating the Python environment<a class="headerlink" href="#creating-the-python-environment" title="Link to this heading">#</a></h2>
+<p>Run the following commands in your terminal to create the environment for free-threaded python. This is done because this tutorial uses the Threading parallel backend and for it to give speedups free-threaded python is needed.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>nx-parallel
+uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span><span class="m">3</span>.14t
+uv<span class="w"> </span>python<span class="w"> </span>pin<span class="w"> </span><span class="m">3</span>.14t
+
+uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.14t
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">'.[test]'</span>
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/networkx/networkx.git@main
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/joblib/joblib.git@main
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"dask[complete]"</span><span class="w"> </span>
+<span class="c1"># uv pip install "ray"</span>
+</pre></div>
+</div>
+<p>A couple of things worth calling out about that setup:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">python</span> <span class="pre">install</span> <span class="pre">3.14t</span></code> / <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">python</span> <span class="pre">pin</span> <span class="pre">3.14t</span></code> get you the free-threaded <em>build</em> – note the trailing <code class="docutils literal notranslate"><span class="pre">t</span></code>. A regular <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">python</span> <span class="pre">install</span> <span class="pre">3.14</span></code> gives you the normal GIL build, which would make the Threading section below pointless (or actively slower, since it’d be paying thread overhead with no parallelism to show for it).</p></li>
+<li><p>We install NetworkX and joblib <strong>from their <code class="docutils literal notranslate"><span class="pre">main</span></code> branches</strong> rather than the latest release, because free-threading support in the ecosystem is moving fast and the released versions may not yet have full <code class="docutils literal notranslate"><span class="pre">3.14t</span></code> support baked in.</p></li>
+<li><p>Ray is deliberately commented out. As of this writing, Ray doesn’t ship free-threaded wheels – more on how we still demo it further down.</p></li>
+</ul>
+</section>
+<section id="importing-libraries">
+<h2>Importing libraries<a class="headerlink" href="#importing-libraries" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">platform</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">psutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">joblib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nx_parallel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nxp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dask.distributed</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">LocalCluster</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dask</span>
+<span class="c1"># from ray.util.joblib import register_ray</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="machine-specs">
+<h2>Machine specs<a class="headerlink" href="#machine-specs" title="Link to this heading">#</a></h2>
+<p>Every timing in this notebook is only meaningful relative to the hardware it ran on – printing the core count and RAM up front means anyone reading this later (including future-us) can sanity-check whether a given result should still hold on their machine. If you’re reading this on a 2- or 4-core machine, expect the gap between the sequential and parallel timings to be smaller than what’s shown here.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"OS:"</span><span class="p">,</span> <span class="n">platform</span><span class="o">.</span><span class="n">system</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Machine:"</span><span class="p">,</span> <span class="n">platform</span><span class="o">.</span><span class="n">machine</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Architecture:"</span><span class="p">,</span> <span class="n">platform</span><span class="o">.</span><span class="n">architecture</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of CPUs:"</span><span class="p">,</span> <span class="n">joblib</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"CPU:"</span><span class="p">,</span> <span class="n">platform</span><span class="o">.</span><span class="n">processor</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"RAM (GB):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">psutil</span><span class="o">.</span><span class="n">virtual_memory</span><span class="p">()</span><span class="o">.</span><span class="n">total</span> <span class="o">/</span> <span class="mi">1024</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>OS: Darwin
+Machine: arm64
+Architecture: 64bit
+Number of CPUs: 8
+CPU: arm
+RAM (GB): 8.0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="confirming-the-environment-is-actually-free-threaded">
+<h2>Confirming the environment is actually free-threaded<a class="headerlink" href="#confirming-the-environment-is-actually-free-threaded" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">sys._is_gil_enabled()</span></code> is the ground truth here – it’s easy to <em>think</em> you’re on <code class="docutils literal notranslate"><span class="pre">3.14t</span></code> because you ran <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">python</span> <span class="pre">pin</span> <span class="pre">3.14t</span></code>, but still end up in a GIL-enabled interpreter if the wrong kernel got selected. If this prints <code class="docutils literal notranslate"><span class="pre">True</span></code>, stop and fix your environment before trusting any of the Threading numbers below.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Python:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"GIL enabled:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">_is_gil_enabled</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Joblib version:"</span><span class="p">,</span> <span class="n">joblib</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NetworkX version:"</span><span class="p">,</span> <span class="n">nx</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"nx-parallel version:"</span><span class="p">,</span> <span class="n">nxp</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Dask version:"</span><span class="p">,</span> <span class="n">dask</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ray version:"</span><span class="p">,</span> <span class="s2">"Not installed"</span> <span class="k">if</span> <span class="s2">"ray"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span> <span class="k">else</span> <span class="n">ray</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>  <span class="c1"># noqa: F821</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Python: 3.14.6 free-threading build (main, Jun 23 2026, 15:54:43) [Clang 22.1.3 ]
+GIL enabled: False
+Joblib version: 1.6.dev0
+NetworkX version: 3.7rc0.dev0
+nx-parallel version: 0.5rc0.dev0
+Dask version: 2026.7.1
+Ray version: Not installed
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="enabling-networkx-s-backend-dispatch-logging">
+<span id="enabling-networkxs-backend-dispatch-logging"></span><h2>Enabling NetworkX’s backend-dispatch logging<a class="headerlink" href="#enabling-networkx-s-backend-dispatch-logging" title="Link to this heading">#</a></h2>
+<p>NetworkX’s backend system decides, per call, whether to run your code natively or hand it off to a backend like <code class="docutils literal notranslate"><span class="pre">nx-parallel</span></code>. Turning the logger to <code class="docutils literal notranslate"><span class="pre">DEBUG</span></code> makes that decision visible – you’ll see lines like <em>“Using backend ‘parallel’ for call to ‘betweenness_centrality’”</em> in the output of the cells below, which is genuinely useful for confirming a call actually got dispatched the way you expect (and for spotting graph conversion/caching behavior, which we’ll hit in the Multiprocessing section).</p>
+<p>For more refer the <a class="reference external" href="https://networkx.org/documentation/stable/reference/backends.html#introspection-and-logging">Introspection and Logging section</a> in NetworkX’s backend documentation.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nxl</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"networkx"</span><span class="p">)</span>
+<span class="n">nxl</span><span class="o">.</span><span class="n">addHandler</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">StreamHandler</span><span class="p">())</span>
+<span class="n">nxl</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="nx-parallel-s-configuration">
+<span id="nx-parallels-configuration"></span><h2>nx-parallel’s configuration<a class="headerlink" href="#nx-parallel-s-configuration" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">nx.config.backends.parallel</span></code> is nx-parallel’s config object, exposed through NetworkX’s own configuration system. <code class="docutils literal notranslate"><span class="pre">verbose=100</span></code> here turns up joblib’s own progress logging (the <code class="docutils literal notranslate"><span class="pre">[Parallel(n_jobs=...)]:</span> <span class="pre">Done</span> <span class="pre">...</span></code> lines you’ll see later), separately from the NetworkX dispatch logging enabled above. See <a class="reference external" href="https://github.com/networkx/nx-parallel/blob/main/Config.md">Config.md</a> for the full set of config options and how the NetworkX and joblib config systems interact.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setting nx-parallel Configs (via NetworkX)</span>
+
+<span class="n">nxp_config</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">backends</span><span class="o">.</span><span class="n">parallel</span>
+<span class="n">nxp_config</span><span class="o">.</span><span class="n">verbose</span> <span class="o">=</span> <span class="mi">100</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="creating-a-test-graph">
+<h2>Creating a test graph<a class="headerlink" href="#creating-a-test-graph" title="Link to this heading">#</a></h2>
+<p>A 2000-node random graph with edge probability 0.2 gives us a dense-ish graph that’s large enough for parallelization overhead to actually pay off.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ParallelGraph</span></code> wraps the plain NetworkX graph <code class="docutils literal notranslate"><span class="pre">G</span></code> so it can be later passed to a backend function directly (<em>type-based dispatching</em>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>
+
+<span class="n">G</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">fast_gnp_random_graph</span><span class="p">(</span><span class="mi">2000</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">H</span> <span class="o">=</span> <span class="n">nxp</span><span class="o">.</span><span class="n">ParallelGraph</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"created graph:"</span><span class="p">,</span> <span class="n">G</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>created graph: Graph with 2000 nodes and 399283 edges
+CPU times: user 505 ms, sys: 20.1 ms, total: 525 ms
+Wall time: 530 ms
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="baseline-plain-networkx">
+<h2>Baseline: plain NetworkX<a class="headerlink" href="#baseline-plain-networkx" title="Link to this heading">#</a></h2>
+<p>No backend, no parallelism.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>
+<span class="c1"># =================== NetworkX ================================</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Running betweenness centrality....</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">nx</span><span class="o">.</span><span class="n">betweenness_centrality</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NetworkX:"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Running betweenness centrality....
+
+NetworkX:
+CPU times: user 3min 4s, sys: 1.08 s, total: 3min 5s
+Wall time: 3min 7s
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="loky-nx-parallel-s-default-backend">
+<span id="loky-nx-parallels-default-backend"></span><h2>Loky (nx-parallel’s default backend)<a class="headerlink" href="#loky-nx-parallel-s-default-backend" title="Link to this heading">#</a></h2>
+<p>Here, we dispatch to the nx-parallel backend by adding a <code class="docutils literal notranslate"><span class="pre">backend=&quot;parallel&quot;</span></code> keyword argument to a standard NetworkX function call. By default, when using <code class="docutils literal notranslate"><span class="pre">nxp_config</span></code> the <code class="docutils literal notranslate"><span class="pre">n_jobs</span></code> ia set to <code class="docutils literal notranslate"><span class="pre">-1</span></code>, unlike in joblib’s <a class="reference external" href="https://joblib.readthedocs.io/en/stable/generated/joblib.parallel_config.html"><code class="docutils literal notranslate"><span class="pre">paralle_config</span></code></a> where <code class="docutils literal notranslate"><span class="pre">n_jobs=None</span></code> by default.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>
+<span class="c1"># ====================== Loky (default) =============================</span>
+<span class="c1"># using `backend=` kwarg for dispatching</span>
+
+<span class="n">nx</span><span class="o">.</span><span class="n">betweenness_centrality</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"parallel"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Loky (default):"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Converting input graphs from 'networkx' backend to 'parallel' backend for call to 'betweenness_centrality'
+Caching converted graph (from 'networkx' to 'parallel' backend) in call to 'betweenness_centrality' for 'G' argument
+Using backend 'parallel' for call to 'betweenness_centrality' with arguments: (G=&lt;nx_parallel.interface.ParallelGraph object at 0x2ebc5a4a650&gt;, k=None, normalized=True, weight=None, endpoints=False, seed=&lt;random.Random object at 0x2ebb5061810&gt;)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[Parallel(n_jobs=-1)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=-1)]: Done   1 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=-1)]: Done   2 out of   8 | elapsed:  1.3min remaining:  3.8min
+[Parallel(n_jobs=-1)]: Done   3 out of   8 | elapsed:  1.3min remaining:  2.1min
+[Parallel(n_jobs=-1)]: Done   4 out of   8 | elapsed:  1.3min remaining:  1.3min
+[Parallel(n_jobs=-1)]: Done   5 out of   8 | elapsed:  1.3min remaining:   46.2s
+[Parallel(n_jobs=-1)]: Done   6 out of   8 | elapsed:  1.3min remaining:   25.7s
+[Parallel(n_jobs=-1)]: Done   8 out of   8 | elapsed:  1.3min finished
+Loky (default):
+CPU times: user 1.82 s, sys: 388 ms, total: 2.21 s
+Wall time: 1min 17s
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="threading">
+<h2>Threading<a class="headerlink" href="#threading" title="Link to this heading">#</a></h2>
+<p>We pass the <code class="docutils literal notranslate"><span class="pre">ParallelGraph</span></code> object <code class="docutils literal notranslate"><span class="pre">H</span></code> directly (type-based dispatching) and set the backend via a <code class="docutils literal notranslate"><span class="pre">nxp_config</span></code> context manager. NetworkX’s backend machinery checks the <code class="docutils literal notranslate"><span class="pre">H.__networkx_backend__</span></code> to get the backend name and dispatch to the apt backend.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>
+<span class="c1"># ====================== Threading =============================</span>
+<span class="c1"># using backend-graph-object for dispatching + networkx's config for configuring</span>
+
+<span class="k">with</span> <span class="n">nxp_config</span><span class="p">(</span><span class="n">backend</span><span class="o">=</span><span class="s2">"threading"</span><span class="p">):</span>
+    <span class="n">nx</span><span class="o">.</span><span class="n">betweenness_centrality</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Threading:"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Using backend 'parallel' for call to 'betweenness_centrality' with arguments: (G=&lt;nx_parallel.interface.ParallelGraph object at 0x2ebc8771b10&gt;, k=None, normalized=True, weight=None, endpoints=False, seed=&lt;random.Random object at 0x2ebb5063c10&gt;)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[Parallel(n_jobs=-1)]: Using backend ThreadingBackend with 8 concurrent workers.
+[Parallel(n_jobs=-1)]: Done   1 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=-1)]: Done   2 out of   8 | elapsed:  1.4min remaining:  4.2min
+[Parallel(n_jobs=-1)]: Done   3 out of   8 | elapsed:  1.4min remaining:  2.3min
+[Parallel(n_jobs=-1)]: Done   4 out of   8 | elapsed:  1.4min remaining:  1.4min
+[Parallel(n_jobs=-1)]: Done   5 out of   8 | elapsed:  1.4min remaining:   50.6s
+[Parallel(n_jobs=-1)]: Done   6 out of   8 | elapsed:  1.4min remaining:   28.2s
+[Parallel(n_jobs=-1)]: Done   8 out of   8 | elapsed:  1.4min finished
+Threading:
+CPU times: user 10min 1s, sys: 4.69 s, total: 10min 6s
+Wall time: 1min 24s
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="multiprocessing">
+<h2>Multiprocessing<a class="headerlink" href="#multiprocessing" title="Link to this heading">#</a></h2>
+<p>Unlike the cells above, this one deactivates the default NetworkX’s config system – we set <code class="docutils literal notranslate"><span class="pre">nxp_config.active</span> <span class="pre">=</span> <span class="pre">False</span></code> so nx-parallel stops managing joblib for us, and then we configure joblib’s <code class="docutils literal notranslate"><span class="pre">parallel_config</span></code> context manager directly. This is the pattern you’d reach for if you’re integrating nx-parallel into a codebase that already manages its own joblib configuration elsewhere. <code class="docutils literal notranslate"><span class="pre">verbose=100</span></code> here means you’ll see joblib’s own per-task progress log (<code class="docutils literal notranslate"><span class="pre">Done</span> <span class="pre">1</span> <span class="pre">tasks...</span></code>, etc.).</p>
+<p>Also, note we are using <code class="docutils literal notranslate"><span class="pre">n_jobs=5</span></code> (and not <code class="docutils literal notranslate"><span class="pre">n_jobs=-1</span></code> like for all other parallel backends) here for demonstration purposes. So, you can try it with <code class="docutils literal notranslate"><span class="pre">n_jobs=-1</span></code> to get the maximum performance improvements.</p>
+<p>Note that we use <code class="docutils literal notranslate"><span class="pre">time.time()</span></code> instead of <code class="docutils literal notranslate"><span class="pre">%time</span></code> because with <code class="docutils literal notranslate"><span class="pre">%time</span></code> the time taken by for new created processes doesn’t get accounted.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ====================== Multiprocessing =============================</span>
+<span class="c1"># Using joblib's parallel_config for configuring</span>
+
+<span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="n">nxp_config</span><span class="o">.</span><span class="n">active</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="k">with</span> <span class="n">joblib</span><span class="o">.</span><span class="n">parallel_config</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"multiprocessing"</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
+    <span class="n">nx</span><span class="o">.</span><span class="n">betweenness_centrality</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"parallel"</span><span class="p">)</span>
+<span class="n">t2</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Multiprocessing:"</span><span class="p">,</span> <span class="n">t2</span> <span class="o">-</span> <span class="n">t1</span><span class="p">,</span> <span class="s2">"seconds"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Converting input graphs from 'networkx' backend to 'parallel' backend for call to 'betweenness_centrality'
+/Users/kavitajuneja/Desktop/nx-parallel/.venv/lib/python3.14t/site-packages/networkx/utils/backends.py:1386: UserWarning: Note: conversions to backend graphs are saved to cache (`G.__networkx_cache__` on the original graph) by default.
+
+This warning means the cached graph is being used for the 'parallel' backend in the call to betweenness_centrality.
+
+For the cache to be consistent (i.e., correct), the input graph must not have been manually mutated since the cached graph was created. Examples of manually mutating the graph data structures resulting in an inconsistent cache include:
+
+    &gt;&gt;&gt; G[u][v][key] = val
+
+and
+
+    &gt;&gt;&gt; for u, v, d in G.edges(data=True):
+    ...     d[key] = val
+
+Using methods such as `G.add_edge(u, v, weight=val)` will correctly clear the cache to keep it consistent. You may also use `G.__networkx_cache__.clear()` to manually clear the cache, or set `G.__networkx_cache__` to None to disable caching for G. Enable or disable caching globally via `nx.config.cache_converted_graphs` config.
+
+To disable this warning:
+
+    &gt;&gt;&gt; nx.config.warnings_to_ignore.add("cache")
+
+  warnings.warn(
+Using cached converted graph (from 'networkx' to 'parallel' backend) in call to 'betweenness_centrality' for 'G' argument
+Using backend 'parallel' for call to 'betweenness_centrality' with arguments: (G=&lt;nx_parallel.interface.ParallelGraph object at 0x2ebc5a4a650&gt;, k=None, normalized=True, weight=None, endpoints=False, seed=&lt;random.Random object at 0x2ebb5064810&gt;)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[Parallel(n_jobs=5)]: Using backend MultiprocessingBackend with 5 concurrent workers.
+[Parallel(n_jobs=5)]: Done   1 tasks      | elapsed:  1.5min
+[Parallel(n_jobs=5)]: Done   2 out of   5 | elapsed:  1.5min remaining:  2.3min
+[Parallel(n_jobs=5)]: Done   3 out of   5 | elapsed:  1.5min remaining:  1.0min
+[Parallel(n_jobs=5)]: Done   5 out of   5 | elapsed:  1.5min finished
+
+Multiprocessing: 92.44938230514526 seconds
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Worth pausing on the warning above.</strong> When we ran NetworkX with the Loky backend above, NetowrkX cached the converted graph object for the parallel backend (<code class="docutils literal notranslate"><span class="pre">G.__networkx_cache__</span></code>), so this warning is telling us that the same cached graph is being used. That’s a nice performance win, but it comes with a sharp edge: if you mutate <code class="docutils literal notranslate"><span class="pre">G</span></code> directly (e.g. <code class="docutils literal notranslate"><span class="pre">G[u][v][key]</span> <span class="pre">=</span> <span class="pre">val</span></code>) instead of through NetworkX’s own mutation methods (<code class="docutils literal notranslate"><span class="pre">G.add_edge(...)</span></code>), the cache goes stale and you can silently get results computed on outdated graph data. If you’re ever unsure, <code class="docutils literal notranslate"><span class="pre">G.__networkx_cache__.clear()</span></code> resets it, or set <code class="docutils literal notranslate"><span class="pre">nx.config.cache_converted_graphs</span> <span class="pre">=</span> <span class="pre">False</span></code> to disable caching globally.</p>
+<p>Note that for nx-parallel backend the graph conversion isn’t a very costly opteration, because <code class="docutils literal notranslate"><span class="pre">ParallelGraph</span></code> is just a wrapper around <code class="docutils literal notranslate"><span class="pre">nx.Graph</span></code> class. But, this conversion can be very expensive for other networkx backends like <code class="docutils literal notranslate"><span class="pre">nx-cugraph</span></code>– so this caching is very useful for such backends.</p>
+</section>
+<section id="dask">
+<h2>Dask<a class="headerlink" href="#dask" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LocalCluster</span></code> creates a local Dask scheduler and workers – this is the same API you’d use to eventually point at a real multi-machine cluster, which is Dask’s main advantage over the other backends here: it’s the only one that scales beyond a single machine. The dashboard link printed below is worth opening and exploring while the cell below runs; it shows task scheduling in real time. Note we time this one manually with <code class="docutils literal notranslate"><span class="pre">time.time()</span></code> rather than <code class="docutils literal notranslate"><span class="pre">%%time</span></code>, because otherwise only the time taken for creating the client is included in the output.</p>
+<p>Also, note that passing a <code class="docutils literal notranslate"><span class="pre">nx.Graph()</span></code> in a nx-parallel function call also works! Because there isn’t much difference between <code class="docutils literal notranslate"><span class="pre">nx.Graph</span></code> and <code class="docutils literal notranslate"><span class="pre">nxp.ParallelGraph</span></code> but it is not recommended as it might not be the case in the future.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ====================== Dask =============================</span>
+<span class="c1"># Using nxp_config for configuring</span>
+
+<span class="n">nxp_config</span><span class="o">.</span><span class="n">active</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># re-activating networkx's config</span>
+
+<span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">LocalCluster</span><span class="p">(</span><span class="n">n_workers</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">dashboard_link</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">nxp_config</span><span class="p">(</span><span class="n">backend</span><span class="o">=</span><span class="s2">"dask"</span><span class="p">):</span>
+    <span class="n">nxp</span><span class="o">.</span><span class="n">betweenness_centrality</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="n">t2</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Dask:"</span><span class="p">,</span> <span class="n">t2</span> <span class="o">-</span> <span class="n">t1</span><span class="p">,</span> <span class="s2">"seconds"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>http://127.0.0.1:8787/status
+[Parallel(n_jobs=-1)]: Using backend DaskDistributedBackend with 8 concurrent workers.
+[Parallel(n_jobs=-1)]: Done   1 tasks      | elapsed:  1.9min
+[Parallel(n_jobs=-1)]: Done   2 out of   8 | elapsed:  2.0min remaining:  5.9min
+[Parallel(n_jobs=-1)]: Done   3 out of   8 | elapsed:  2.0min remaining:  3.3min
+[Parallel(n_jobs=-1)]: Done   4 out of   8 | elapsed:  2.0min remaining:  2.0min
+[Parallel(n_jobs=-1)]: Done   5 out of   8 | elapsed:  2.0min remaining:  1.2min
+[Parallel(n_jobs=-1)]: Done   6 out of   8 | elapsed:  2.0min remaining:   39.3s
+[Parallel(n_jobs=-1)]: Done   8 out of   8 | elapsed:  2.0min finished
+Dask: 120.23676109313965 seconds
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ray-runs-in-an-another-gil-python-environment">
+<h2>Ray (runs in an another, GIL python environment)<a class="headerlink" href="#ray-runs-in-an-another-gil-python-environment" title="Link to this heading">#</a></h2>
+<p>Ray doesn’t currently ship wheels for the free-threaded ABI (<code class="docutils literal notranslate"><span class="pre">cp314t</span></code>), and its C extensions haven’t been ported yet – so <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">ray</span></code> simply isn’t installable in this <code class="docutils literal notranslate"><span class="pre">3.14t</span></code> kernel as of today (this is the same reason the <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;ray&quot;</span></code> line at the top is commented out).</p>
+<p>Rather than dropping Ray from the notebook entirely, we run its demo in a separate Python environment and pull the output back into this notebook with IPython’s <code class="docutils literal notranslate"><span class="pre">%%script</span></code> cell magic – so you still get the Ray comparison in the same notebook, without needing this kernel to import a package it’s incompatible with.</p>
+<p><strong>One-time setup</strong>, outside this notebook:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># a normal (GIL-enabled) Python, separate from the .venv used for this notebook</span>
+uv<span class="w"> </span>venv<span class="w"> </span>.venv-ray<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.13
+<span class="nb">source</span><span class="w"> </span>.venv-ray/bin/activate
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>ray<span class="w"> </span>networkx<span class="w"> </span>nx-parallel
+</pre></div>
+</div>
+<p>Then point the <code class="docutils literal notranslate"><span class="pre">%%script</span></code> magic below at that environment’s interpreter.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">script</span> .venv-ray/bin/python
+# ====================== Ray (run in a separate, standard-GIL env) ============
+# Everything in this cell executes in the .venv-ray interpreter above, not in
+# this notebook's 3.14t kernel.
+
+import time
+import networkx as nx
+import nx_parallel as nxp
+from ray.util.joblib import register_ray
+
+G = nx.fast_gnp_random_graph(2000, 0.2, seed=42)
+H = nxp.ParallelGraph(G)
+
+t1 = time.time()
+
+register_ray()
+
+with nx.config.backends.parallel(backend="ray", verbose=100):
+    nxp.betweenness_centrality(H, seed=42)
+
+t2 = time.time()
+
+print("Ray:", t2 - t1, "seconds")
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026-08-16 05:14:11,360	INFO ray_backend.py:74 -- Starting local ray cluster
+2026-08-16 05:14:13,604	INFO worker.py:2024 -- Started a local Ray instance.
+2026-08-16 05:14:14,595	WARNING pool.py:602 -- The 'context' argument is not supported using ray. Please refer to the documentation for how to control ray initialization.
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[Parallel(n_jobs=-1)]: Using backend RayBackend with 8 concurrent workers.
+[Parallel(n_jobs=-1)]: Done   1 tasks      | elapsed:  1.3min
+[Parallel(n_jobs=-1)]: Done   2 out of   8 | elapsed:  1.3min remaining:  3.8min
+[Parallel(n_jobs=-1)]: Done   3 out of   8 | elapsed:  1.3min remaining:  2.1min
+[Parallel(n_jobs=-1)]: Done   4 out of   8 | elapsed:  1.3min remaining:  1.3min
+[Parallel(n_jobs=-1)]: Done   5 out of   8 | elapsed:  1.3min remaining:   45.7s
+[Parallel(n_jobs=-1)]: Done   6 out of   8 | elapsed:  1.3min remaining:   25.4s
+[Parallel(n_jobs=-1)]: Done   8 out of   8 | elapsed:  1.3min finished
+Ray: 77.24285411834717 seconds
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="Overview.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Overview</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="INSTALL.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Installation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-the-python-environment">Creating the Python environment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-libraries">Importing libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#machine-specs">Machine specs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#confirming-the-environment-is-actually-free-threaded">Confirming the environment is actually free-threaded</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enabling-networkx-s-backend-dispatch-logging">Enabling NetworkX’s backend-dispatch logging</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nx-parallel-s-configuration">nx-parallel’s configuration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-test-graph">Creating a test graph</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#baseline-plain-networkx">Baseline: plain NetworkX</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loky-nx-parallel-s-default-backend">Loky (nx-parallel’s default backend)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#threading">Threading</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multiprocessing">Multiprocessing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dask">Dask</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ray-runs-in-an-another-gil-python-environment">Ray (runs in an another, GIL python environment)</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, nx-parallel contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

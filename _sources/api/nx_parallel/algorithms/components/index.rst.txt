@@ -1,0 +1,18 @@
+nx_parallel.algorithms.components
+=================================
+
+.. py:module:: nx_parallel.algorithms.components
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/nx_parallel/algorithms/components/attracting/index
+   /api/nx_parallel/algorithms/components/connected/index
+   /api/nx_parallel/algorithms/components/strongly_connected/index
+   /api/nx_parallel/algorithms/components/weakly_connected/index
+
+

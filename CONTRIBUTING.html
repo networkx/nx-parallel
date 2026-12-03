@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Contributors Guide &#8212; nx-parallel 0.4 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=7f00635f"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'CONTRIBUTING';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Configuring nx-parallel" href="Config.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/nx_parallel_banner.svg" class="logo__image only-light" alt="nx-parallel 0.4 documentation - Home"/>
+    <img src="_static/nx_parallel_banner.svg" class="logo__image only-dark pst-js-only" alt="nx-parallel 0.4 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Overview.html">
+    Overview
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Tutorial.html">
+    Tutorial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="INSTALL.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Config.html">
+    Configuration
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/networkx/nx-parallel/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Overview.html">
+    Overview
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Tutorial.html">
+    Tutorial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="INSTALL.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="Config.html">
+    Configuration
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/networkx/nx-parallel/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Contributors Guide</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="contributors-guide">
+<h1>Contributors Guide<a class="headerlink" href="#contributors-guide" title="Link to this heading">#</a></h1>
+<p>Hi, Thanks for stopping by!</p>
+<p>This project is part of the larger NetworkX project. If you’re interested in contributing to nx-parallel, you can first go through the <a class="reference external" href="https://github.com/networkx/networkx/blob/main/CONTRIBUTING.rst">NetworkX’s contributing guide</a> for general guidelines on contributing, setting up the development environment, and adding tests/docs, etc.</p>
+<section id="development-workflow">
+<h2>Development workflow<a class="headerlink" href="#development-workflow" title="Link to this heading">#</a></h2>
+<p>To set the local development environment:</p>
+<ul class="simple">
+<li><p>Fork this repository.</p></li>
+<li><p>Clone the forked repository locally:</p></li>
+</ul>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>git@github.com:&lt;your_username&gt;/nx-parallel.git
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Create a fresh conda/mamba virtualenv (<a class="reference external" href="https://github.com/networkx/networkx/blob/main/CONTRIBUTING.rst#development-workflow">learn more</a>)</p></li>
+</ul>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="c1"># Creating a virtual environment</span>
+python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>nxp-dev
+
+<span class="c1"># Activating the venv</span>
+<span class="nb">source</span><span class="w"> </span>nxp-dev/bin/activate
+
+<span class="c1"># For Windows</span>
+.<span class="se">\n</span>xp-dev<span class="se">\S</span>cripts<span class="se">\A</span>ctivate.ps1
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Install the dependencies using the following command</p></li>
+</ul>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>install
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">make</span></code> commands aren’t supported on Windows– so use the commands below instead:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="n">-e</span> <span class="s2">".[test]"</span>
+<span class="n">pip</span> <span class="n">install</span> <span class="n">git</span><span class="p">+</span><span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">networkx</span><span class="p">/</span><span class="n">networkx</span><span class="p">.</span><span class="n">git</span><span class="nv">@main</span>
+<span class="n">pip</span> <span class="n">install</span> <span class="n">git</span><span class="p">+</span><span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">joblib</span><span class="p">/</span><span class="n">joblib</span><span class="p">.</span><span class="n">git</span><span class="nv">@main</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Create a new branch for your changes using</p></li>
+</ul>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>&lt;branch_name&gt;
+</pre></div>
+</div>
+<ul>
+<li><p>Make the changes in this new feature branch and run all tests before pushing them (<a class="reference external" href="https://networkx.org/documentation/latest/reference/backends.html#testing-the-custom-backend">learn more</a>):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span><span class="nb">test</span>
+</pre></div>
+</div>
+<ul>
+<li><p>To only run only networkx’s test suite with nx-parallel as the backend run:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-networkx-tests
+</pre></div>
+</div>
+<ul>
+<li><p>For Windows:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:NETWORKX_TEST_BACKEND</span><span class="p">=</span><span class="s2">"parallel"</span><span class="p">;</span>
+<span class="nv">$env:NETWORKX_FALLBACK_TO_NX</span><span class="p">=</span><span class="s2">"True"</span><span class="p">;</span>
+<span class="n">pytest</span> <span class="p">-</span><span class="n">-pyargs</span> <span class="n">networkx</span><span class="p">/</span>
+
+<span class="c"># linters</span>
+<span class="n">pip</span> <span class="n">install</span> <span class="n">-e</span> <span class="s2">".[developer]"</span>
+<span class="n">pre-commit</span> <span class="n">run</span> <span class="p">-</span><span class="n">-all-files</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>To only run nx-parallel specific tests run:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>test-only-nx-parallel
+
+<span class="c1"># With Windows:</span>
+pytest<span class="w"> </span>nx_parallel
+</pre></div>
+</div>
+</li>
+<li><p>To run both nx-parallel specific test and networkx’s test suite with the parallel backend run:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>test-backend
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>If all the tests run successfully, stage your changes, then commit and push and then create a PR</p></li>
+</ul>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="s2">"Your commit message"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>&lt;branch_name&gt;
+</pre></div>
+</div>
+</section>
+<section id="adding-tests-in-nx-parallel">
+<h2>Adding tests in nx-parallel<a class="headerlink" href="#adding-tests-in-nx-parallel" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>If an algorithm introduces an additional backend-specific argument make sure to add tests (using pytest) for it in a <code class="docutils literal notranslate"><span class="pre">tests</span></code> directory (in that algorithm’s parent directory). For more, refer the networkx’s tests.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_chunks</span></code> is the additional backend-specific argument for almost all the algorithms in nx-parallel and it’s tested for all algorithms together in <code class="docutils literal notranslate"><span class="pre">nx_parallel/tests/test_get_chunks.py</span></code> file.</p></li>
+</ul>
+</section>
+<section id="documentation-syntax">
+<h2>Documentation syntax<a class="headerlink" href="#documentation-syntax" title="Link to this heading">#</a></h2>
+<p>For displaying a small note about nx-parallel’s implementation at the end of the main NetworkX documentation, we use the <code class="docutils literal notranslate"><span class="pre">backend_info</span></code> <a class="reference external" href="https://packaging.python.org/en/latest/specifications/entry-points/#entry-points">entry_point</a> (in the <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> file). The <a class="reference external" href="https://github.com/networkx/nx-parallel/blob/main/_nx_parallel/__init__.py"><code class="docutils literal notranslate"><span class="pre">get_info</span></code> function</a> is used to parse the docstrings of all the algorithms in nx-parallel and display the nx-parallel specific documentation on the NetworkX’s main docs, in the “Additional Backend implementations” box, as shown in the screenshot below.</p>
+<p><img alt="backend_box_ss" src="_images/backend_box_ss.png" /></p>
+<p>nx-parallel follows <a class="reference external" href="https://the-ultimate-sphinx-tutorial.readthedocs.io/en/latest/_guide/_styleguides/docstrings-guidelines.html">sphinx docstring guidelines</a> for writing docstrings. But, while extracting the docstring to display on the main networkx docs, only the first paragraph of the function’s description and the first paragraph of each parameter’s description is extracted and displayed. So, make sure to include all the necessary information in the first paragraphs itself. And you only need to include the additional <strong>backend</strong> parameters in the <code class="docutils literal notranslate"><span class="pre">Parameters</span></code> section and not all the parameters. Also, it is recommended to include a link to the networkx function’s documentation page in the docstring, at the end of the function description.</p>
+<p>Here is an example of how the docstrings should be formatted in nx-parallel:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">parallel_func</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">nx_arg</span><span class="p">,</span> <span class="n">additional_backend_arg_1</span><span class="p">,</span> <span class="n">additional_backend_arg_2</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The parallel computation is implemented by dividing the</span>
+<span class="sd">    nodes into chunks and ..... [ONLY THIS PARAGRAPH WILL BE DISPLAYED ON THE MAIN NETWORKX DOCS]</span>
+
+<span class="sd">    Some more additional information about the function.</span>
+
+<span class="sd">    networkx.func : &lt;link to the function's networkx docs page&gt;</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    additional_backend_arg_1 : int or float</span>
+<span class="sd">        [YOU CAN HAVE MULTIPLE PARAGRAPHS BUT ONLY THE FIRST PARAGRAPH WILL BE DISPLAYED ON THE MAIN NETWORKX DOCS]</span>
+
+<span class="sd">    additional_backend_arg_2 : None or str (default=None)</span>
+<span class="sd">        ....</span>
+<span class="sd">    """</span>
+</pre></div>
+</div>
+</section>
+<section id="chunking">
+<h2>Chunking<a class="headerlink" href="#chunking" title="Link to this heading">#</a></h2>
+<p>In parallel computing, “chunking” refers to dividing a large task into smaller, more manageable chunks that can be processed simultaneously by multiple computing units, such as CPU cores or distributed computing nodes. It’s like breaking down a big task into smaller pieces so that multiple workers can work on different pieces at the same time, and in the case of nx-parallel, this usually speeds up the overall process.</p>
+<p>Chunking in nx-parallel defaults to slicing the input into <code class="docutils literal notranslate"><span class="pre">n_jobs</span></code> chunks (<code class="docutils literal notranslate"><span class="pre">n_jobs=-1</span></code> means using all CPU cores; see <a class="reference external" href="https://github.com/networkx/nx-parallel/blob/main/nx_parallel/utils/chunk.py"><code class="docutils literal notranslate"><span class="pre">chunk.py</span></code></a>). To know how to change config options like <code class="docutils literal notranslate"><span class="pre">n_jobs</span></code>, see <a class="reference internal" href="Config.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">Config.md</span></code></span></a>. A user can override chunking by passing a custom function to the <code class="docutils literal notranslate"><span class="pre">get_chunks</span></code>  kwarg. When adding a new algorithm, you may modify this default chunking behavior if needed (e.g. <a class="reference external" href="https://github.com/networkx/nx-parallel/pull/33">PR#33</a>).</p>
+</section>
+<section id="general-guidelines-on-adding-a-new-algorithm">
+<h2>General guidelines on adding a new algorithm<a class="headerlink" href="#general-guidelines-on-adding-a-new-algorithm" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>To get started with adding a new algorithm, you can refer to the existing implementations in nx-parallel and also refer to the <a class="reference external" href="https://joblib.readthedocs.io/en/latest/parallel.html">joblib’s documentation on embarrassingly parallel <code class="docutils literal notranslate"><span class="pre">for</span></code> loops</a>.</p></li>
+<li><p>The algorithm that you are considering to add to nx-parallel should be in the main networkx repository and it should have the <code class="docutils literal notranslate"><span class="pre">_dispatchable</span></code> decorator. If not, you can consider adding a sequential implementation in networkx first.</p></li>
+<li><p>check-list for adding a new function:</p>
+<ul>
+<li><p>[ ] Add the parallel implementation(make sure API doesn’t break), the file structure should be the same as that in networkx.</p></li>
+<li><p>[ ] Include the <code class="docutils literal notranslate"><span class="pre">get_chunks</span></code> additional parameter. Currently, all algorithms in nx-parallel offer the user to pass their own custom chunks. Unless it is impossible to chunk, please do include this additional parameter.</p></li>
+<li><p>[ ] add the function to the <code class="docutils literal notranslate"><span class="pre">ALGORITHMS</span></code> list in <a class="reference external" href="https://github.com/networkx/nx-parallel/blob/main/nx_parallel/interface.py">interface.py</a>. Take care of the <code class="docutils literal notranslate"><span class="pre">name</span></code> parameter in <code class="docutils literal notranslate"><span class="pre">_dispatchable</span></code> for the algorithms with same name but different implementations. The <code class="docutils literal notranslate"><span class="pre">name</span></code> parameter is used distinguish such algorithms in a single namespace. (ref. <a class="reference external" href="https://networkx.org/documentation/latest/reference/backends.html">docs</a>)</p></li>
+<li><p>[ ] update the <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> files accordingly</p></li>
+<li><p>[ ] docstring following the above format</p></li>
+<li><p>[ ] add additional test, if needed. The smoke tests for the additional parameter <code class="docutils literal notranslate"><span class="pre">get_chunks</span></code> are done <a class="reference external" href="https://github.com/networkx/nx-parallel/blob/main/nx_parallel/tests/test_get_chunks.py">here</a> together for all the algorithms.</p></li>
+<li><p>[ ] run the <a class="reference external" href="https://github.com/networkx/nx-parallel/blob/main/timing/new_heatmaps/timing_individual_function.py">timing script</a> to get the performance heatmap.</p></li>
+<li><p>[ ] add benchmark(s) for the new function(ref. the README in <code class="docutils literal notranslate"><span class="pre">benchmarks</span></code> folder for more details)</p></li>
+</ul>
+</li>
+</ul>
+<p>Happy contributing! 🎉</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="Config.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Configuring nx-parallel</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#development-workflow">Development workflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-tests-in-nx-parallel">Adding tests in nx-parallel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation-syntax">Documentation syntax</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chunking">Chunking</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-guidelines-on-adding-a-new-algorithm">General guidelines on adding a new algorithm</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, nx-parallel contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

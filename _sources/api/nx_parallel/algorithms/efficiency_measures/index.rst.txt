@@ -1,0 +1,39 @@
+nx_parallel.algorithms.efficiency_measures
+==========================================
+
+.. py:module:: nx_parallel.algorithms.efficiency_measures
+
+.. autoapi-nested-parse::
+
+   Provides functions for computing the efficiency of nodes and graphs.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   nx_parallel.algorithms.efficiency_measures.local_efficiency
+
+
+Module Contents
+---------------
+
+.. py:function:: local_efficiency(G, get_chunks='chunks')
+
+   The parallel computation is implemented by dividing the
+   nodes into chunks and then computing and adding global efficiencies of all node
+   in all chunks, in parallel, and then adding all these sums and dividing by the
+   total number of nodes at the end.
+
+   networkx.local_efficiency : https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.efficiency_measures.local_efficiency.html
+
+   Parameters
+   ----------
+   get_chunks : str, function (default = "chunks")
+       A function that takes in a list of all the nodes as input and returns an
+       iterable `node_chunks`. The default chunking is done by slicing the `nodes`
+       into `n_jobs` number of chunks.
+
+

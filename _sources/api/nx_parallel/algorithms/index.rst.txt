@@ -1,0 +1,29 @@
+nx_parallel.algorithms
+======================
+
+.. py:module:: nx_parallel.algorithms
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/nx_parallel/algorithms/approximation/index
+   /api/nx_parallel/algorithms/assortativity/index
+   /api/nx_parallel/algorithms/bipartite/index
+   /api/nx_parallel/algorithms/centrality/index
+   /api/nx_parallel/algorithms/cluster/index
+   /api/nx_parallel/algorithms/components/index
+   /api/nx_parallel/algorithms/connectivity/index
+   /api/nx_parallel/algorithms/dag/index
+   /api/nx_parallel/algorithms/efficiency_measures/index
+   /api/nx_parallel/algorithms/isolate/index
+   /api/nx_parallel/algorithms/link_prediction/index
+   /api/nx_parallel/algorithms/mis/index
+   /api/nx_parallel/algorithms/shortest_paths/index
+   /api/nx_parallel/algorithms/tournament/index
+   /api/nx_parallel/algorithms/vitality/index
+
+

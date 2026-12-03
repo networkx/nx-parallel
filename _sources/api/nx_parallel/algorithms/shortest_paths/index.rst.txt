@@ -1,0 +1,17 @@
+nx_parallel.algorithms.shortest_paths
+=====================================
+
+.. py:module:: nx_parallel.algorithms.shortest_paths
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/nx_parallel/algorithms/shortest_paths/generic/index
+   /api/nx_parallel/algorithms/shortest_paths/unweighted/index
+   /api/nx_parallel/algorithms/shortest_paths/weighted/index
+
+
