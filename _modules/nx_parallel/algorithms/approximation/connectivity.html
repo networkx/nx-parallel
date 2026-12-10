@@ -410,8 +410,10 @@
 <span></span><span class="sd">"""Parallel implementations of fast approximation for node connectivity"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">joblib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel</span><span class="p">,</span> <span class="n">delayed</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">networkx.algorithms.approximation.connectivity</span><span class="w"> </span><span class="kn">import</span> <span class="n">local_node_connectivity</span>
+
 <span class="kn">import</span><span class="w"> </span><span class="nn">nx_parallel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nxp</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>

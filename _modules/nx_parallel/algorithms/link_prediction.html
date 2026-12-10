@@ -407,22 +407,23 @@
                 <article class="bd-article">
                   
   <h1>Source code for nx_parallel.algorithms.link_prediction</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">joblib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel</span><span class="p">,</span> <span class="n">delayed</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">nx_parallel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nxp</span>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">joblib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel</span><span class="p">,</span> <span class="n">delayed</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">networkx.algorithms.link_prediction</span><span class="w"> </span><span class="kn">import</span> <span class="n">_community</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">nx_parallel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nxp</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"resource_allocation_index"</span><span class="p">,</span>
-    <span class="s2">"jaccard_coefficient"</span><span class="p">,</span>
     <span class="s2">"adamic_adar_index"</span><span class="p">,</span>
-    <span class="s2">"preferential_attachment"</span><span class="p">,</span>
-    <span class="s2">"common_neighbor_centrality"</span><span class="p">,</span>
     <span class="s2">"cn_soundarajan_hopcroft"</span><span class="p">,</span>
+    <span class="s2">"common_neighbor_centrality"</span><span class="p">,</span>
+    <span class="s2">"jaccard_coefficient"</span><span class="p">,</span>
+    <span class="s2">"preferential_attachment"</span><span class="p">,</span>
     <span class="s2">"ra_index_soundarajan_hopcroft"</span><span class="p">,</span>
+    <span class="s2">"resource_allocation_index"</span><span class="p">,</span>
     <span class="s2">"within_inter_cluster"</span><span class="p">,</span>
 <span class="p">]</span>
 

@@ -412,24 +412,25 @@
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">joblib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel</span><span class="p">,</span> <span class="n">delayed</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">nx_parallel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nxp</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">networkx.algorithms.shortest_paths.weighted</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">single_source_dijkstra</span><span class="p">,</span>
-    <span class="n">single_source_dijkstra_path_length</span><span class="p">,</span>
-    <span class="n">single_source_dijkstra_path</span><span class="p">,</span>
+    <span class="n">_bellman_ford</span><span class="p">,</span>
+    <span class="n">_dijkstra</span><span class="p">,</span>
+    <span class="n">_weight_function</span><span class="p">,</span>
     <span class="n">single_source_bellman_ford_path</span><span class="p">,</span>
     <span class="n">single_source_bellman_ford_path_length</span><span class="p">,</span>
-    <span class="n">_weight_function</span><span class="p">,</span>
-    <span class="n">_dijkstra</span><span class="p">,</span>
-    <span class="n">_bellman_ford</span><span class="p">,</span>
+    <span class="n">single_source_dijkstra</span><span class="p">,</span>
+    <span class="n">single_source_dijkstra_path</span><span class="p">,</span>
+    <span class="n">single_source_dijkstra_path_length</span><span class="p">,</span>
 <span class="p">)</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">nx_parallel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nxp</span>
+
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"all_pairs_dijkstra"</span><span class="p">,</span>
-    <span class="s2">"all_pairs_dijkstra_path_length"</span><span class="p">,</span>
-    <span class="s2">"all_pairs_dijkstra_path"</span><span class="p">,</span>
-    <span class="s2">"all_pairs_bellman_ford_path_length"</span><span class="p">,</span>
     <span class="s2">"all_pairs_bellman_ford_path"</span><span class="p">,</span>
+    <span class="s2">"all_pairs_bellman_ford_path_length"</span><span class="p">,</span>
+    <span class="s2">"all_pairs_dijkstra"</span><span class="p">,</span>
+    <span class="s2">"all_pairs_dijkstra_path"</span><span class="p">,</span>
+    <span class="s2">"all_pairs_dijkstra_path_length"</span><span class="p">,</span>
     <span class="s2">"johnson"</span><span class="p">,</span>
 <span class="p">]</span>
 
@@ -475,8 +476,7 @@
     <span class="p">)</span>
 
     <span class="k">for</span> <span class="n">path_chunk</span> <span class="ow">in</span> <span class="n">Parallel</span><span class="p">()(</span><span class="n">paths_chunk_generator</span><span class="p">):</span>
-        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">path_chunk</span><span class="p">:</span>
-            <span class="k">yield</span> <span class="n">path</span></div>
+        <span class="k">yield from</span> <span class="n">path_chunk</span></div>
 
 
 
@@ -528,8 +528,7 @@
     <span class="p">)</span>
 
     <span class="k">for</span> <span class="n">path_chunk</span> <span class="ow">in</span> <span class="n">Parallel</span><span class="p">()(</span><span class="n">paths_chunk_generator</span><span class="p">):</span>
-        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">path_chunk</span><span class="p">:</span>
-            <span class="k">yield</span> <span class="n">path</span></div>
+        <span class="k">yield from</span> <span class="n">path_chunk</span></div>
 
 
 
@@ -574,8 +573,7 @@
     <span class="p">)</span>
 
     <span class="k">for</span> <span class="n">path_chunk</span> <span class="ow">in</span> <span class="n">Parallel</span><span class="p">()(</span><span class="n">paths_chunk_generator</span><span class="p">):</span>
-        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">path_chunk</span><span class="p">:</span>
-            <span class="k">yield</span> <span class="n">path</span></div>
+        <span class="k">yield from</span> <span class="n">path_chunk</span></div>
 
 
 
@@ -620,8 +618,7 @@
     <span class="p">)</span>
 
     <span class="k">for</span> <span class="n">path_length_chunk</span> <span class="ow">in</span> <span class="n">Parallel</span><span class="p">()(</span><span class="n">path_lengths_chunk_generator</span><span class="p">):</span>
-        <span class="k">for</span> <span class="n">path_length</span> <span class="ow">in</span> <span class="n">path_length_chunk</span><span class="p">:</span>
-            <span class="k">yield</span> <span class="n">path_length</span></div>
+        <span class="k">yield from</span> <span class="n">path_length_chunk</span></div>
 
 
 
@@ -666,8 +663,7 @@
     <span class="p">)</span>
 
     <span class="k">for</span> <span class="n">path_chunk</span> <span class="ow">in</span> <span class="n">Parallel</span><span class="p">()(</span><span class="n">paths_chunk_generator</span><span class="p">):</span>
-        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">path_chunk</span><span class="p">:</span>
-            <span class="k">yield</span> <span class="n">path</span></div>
+        <span class="k">yield from</span> <span class="n">path_chunk</span></div>
 
 
 

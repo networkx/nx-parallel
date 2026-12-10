@@ -407,23 +407,25 @@
                 <article class="bd-article">
                   
   <h1>Source code for nx_parallel.algorithms.cluster</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span><span class="p">,</span> <span class="n">chain</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">joblib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel</span><span class="p">,</span> <span class="n">delayed</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">nx_parallel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nxp</span>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">chain</span><span class="p">,</span> <span class="n">combinations</span>
+
 <span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">joblib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel</span><span class="p">,</span> <span class="n">delayed</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">networkx.algorithms.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">_directed_weighted_triangles_and_degree_iter</span><span class="p">,</span>
     <span class="n">_directed_triangles_and_degree_iter</span><span class="p">,</span>
-    <span class="n">_weighted_triangles_and_degree_iter</span><span class="p">,</span>
+    <span class="n">_directed_weighted_triangles_and_degree_iter</span><span class="p">,</span>
     <span class="n">_triangles_and_degree_iter</span><span class="p">,</span>
+    <span class="n">_weighted_triangles_and_degree_iter</span><span class="p">,</span>
 <span class="p">)</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">nx_parallel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nxp</span>
+
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"average_clustering"</span><span class="p">,</span>
+    <span class="s2">"clustering"</span><span class="p">,</span>
     <span class="s2">"square_clustering"</span><span class="p">,</span>
     <span class="s2">"triangles"</span><span class="p">,</span>
-    <span class="s2">"clustering"</span><span class="p">,</span>
-    <span class="s2">"average_clustering"</span><span class="p">,</span>
 <span class="p">]</span>
 
 

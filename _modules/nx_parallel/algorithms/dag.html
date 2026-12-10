@@ -408,13 +408,14 @@
                   
   <h1>Source code for nx_parallel.algorithms.dag</h1><div class="highlight"><pre>
 <span></span><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">joblib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel</span><span class="p">,</span> <span class="n">delayed</span>
+
 <span class="kn">import</span><span class="w"> </span><span class="nn">nx_parallel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nxp</span>
 
-
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"v_structures"</span><span class="p">,</span>
     <span class="s2">"colliders"</span><span class="p">,</span>
+    <span class="s2">"v_structures"</span><span class="p">,</span>
 <span class="p">]</span>
 
 
@@ -486,8 +487,7 @@
     <span class="n">collider_chunks</span> <span class="o">=</span> <span class="p">(</span><span class="n">delayed</span><span class="p">(</span><span class="n">_process_chunk</span><span class="p">)(</span><span class="n">chunk</span><span class="p">)</span> <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">node_chunks</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">Parallel</span><span class="p">()(</span><span class="n">collider_chunks</span><span class="p">):</span>
-        <span class="k">for</span> <span class="n">collider</span> <span class="ow">in</span> <span class="n">chunk</span><span class="p">:</span>
-            <span class="k">yield</span> <span class="n">collider</span></div>
+        <span class="k">yield from</span> <span class="n">chunk</span></div>
 
 </pre></div>
 

@@ -410,14 +410,15 @@
 <span></span><span class="kn">from</span><span class="w"> </span><span class="nn">joblib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel</span><span class="p">,</span> <span class="n">delayed</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">networkx.algorithms.centrality.betweenness</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">_accumulate_basic</span><span class="p">,</span>
+    <span class="n">_accumulate_edges</span><span class="p">,</span>
     <span class="n">_accumulate_endpoints</span><span class="p">,</span>
+    <span class="n">_add_edge_keys</span><span class="p">,</span>
+    <span class="n">_rescale</span><span class="p">,</span>
     <span class="n">_single_source_dijkstra_path_basic</span><span class="p">,</span>
     <span class="n">_single_source_shortest_path_basic</span><span class="p">,</span>
-    <span class="n">_rescale</span><span class="p">,</span>
-    <span class="n">_add_edge_keys</span><span class="p">,</span>
-    <span class="n">_accumulate_edges</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">networkx.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">py_random_state</span>
+
 <span class="kn">import</span><span class="w"> </span><span class="nn">nx_parallel</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nxp</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"betweenness_centrality"</span><span class="p">,</span> <span class="s2">"edge_betweenness_centrality"</span><span class="p">]</span>
@@ -502,9 +503,9 @@
             <span class="n">S</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_single_source_dijkstra_path_basic</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">weight</span><span class="p">)</span>
         <span class="c1"># accumulation</span>
         <span class="k">if</span> <span class="n">endpoints</span><span class="p">:</span>
-            <span class="n">betweenness</span><span class="p">,</span> <span class="n">delta</span> <span class="o">=</span> <span class="n">_accumulate_endpoints</span><span class="p">(</span><span class="n">betweenness</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+            <span class="n">betweenness</span><span class="p">,</span> <span class="n">_delta</span> <span class="o">=</span> <span class="n">_accumulate_endpoints</span><span class="p">(</span><span class="n">betweenness</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">betweenness</span><span class="p">,</span> <span class="n">delta</span> <span class="o">=</span> <span class="n">_accumulate_basic</span><span class="p">(</span><span class="n">betweenness</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+            <span class="n">betweenness</span><span class="p">,</span> <span class="n">_delta</span> <span class="o">=</span> <span class="n">_accumulate_basic</span><span class="p">(</span><span class="n">betweenness</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">betweenness</span>
 
 
